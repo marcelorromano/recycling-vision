@@ -1,0 +1,33 @@
+# Docker build context exclusions.
+# The inference image only needs:
+#   deploy/sagemaker/container/*  and  serve/inference.py
+# Without this file the context is ~5.6 GB (the whole .venv), which makes every
+# buildx build upload gigabytes to the daemon before it even starts building.
+.venv/
+.git/
+.github/
+mlruns/
+logs/
+outputs/
+models/
+data/
+
+# Never ship training artifacts / weights inside the inference image
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tar.gz
+
+# Python and notebook cruft
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.ipynb
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local env / secrets
+.env
+.env.*
