@@ -1,0 +1,7 @@
+_target_: training.module.module.DetectorModule
+num_classes: 4
+img_size: 640
+learning_rate: 0.01
+weight_decay: 0.0005
+scheduler_patience: 10
+warmup_epochs: 3

@@ -1,0 +1,11 @@
+# conf/data/waste.yaml
+_target_: training.data.waste_datamodule.WasteDataModule
+data_dir: ???  # required: override via CLI (data.data_dir=...) or a config overlay
+img_size: [640, 640]
+batch_size: 16
+num_workers: 0
+augment: true
+seed: 42
+class_names: [paper, plastic, glass, metal]
+pin_memory: true
+persistent_workers: false

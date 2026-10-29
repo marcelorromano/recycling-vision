@@ -1,0 +1,16 @@
+# conf/logging/default.yaml
+project: recycling-vision
+name: ${experiment_name}
+log_every_n_steps: 10
+
+# TensorBoard
+tensorboard:
+  save_dir: logs/tensorboard
+
+# MLflow
+mlflow:
+  tracking_uri: null  # local: ./mlruns, remote: http://server:5000
+  experiment_name: ${logging.project}
+  run_name: ${logging.name}
+  log_models: true
+  log_params: true

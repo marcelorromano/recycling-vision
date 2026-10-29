@@ -1,0 +1,22 @@
+# conf/config.yaml
+# Main configuration entrypoint
+
+defaults:
+  - data: waste              # data/waste.yaml
+  - model: yolov8           # model/yolov8.yaml
+  - module: default         # module/default.yaml
+  - training: default       # training/default.yaml
+  - logging: default        # logging/default.yaml
+  - _self_
+
+# Experiment name (required: one name per run)
+experiment_name: ???
+seed: 42
+
+# Hydra settings
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${experiment_name}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${experiment_name}
+    subdir: ${hydra.job.num}

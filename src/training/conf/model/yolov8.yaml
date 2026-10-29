@@ -1,0 +1,2 @@
+_target_: training.module.models.yolov8.YOLOv8Model
+model_name: yolov8n.pt
