@@ -1,0 +1,6 @@
+# Minimal runtime for the SageMaker inference container
+fastapi>=0.136
+uvicorn>=0.47
+onnxruntime>=1.26
+opencv-python-headless>=4.13
+numpy>=2.0
