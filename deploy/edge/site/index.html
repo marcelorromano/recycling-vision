@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recycling Vision — Waste Detection</title>
+  <meta name="description" content="YOLOv8 waste detection served from AWS SageMaker Serverless" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1><span class="logo">♻️</span> Recycling Vision</h1>
+      <p class="tagline">
+        YOLOv8n trained on 12.9k waste annotations — mAP50-95 <strong>0.722</strong> —
+        served serverless from AWS
+      </p>
+      <p class="pipeline">
+        <span>Browser</span><i>→</i>
+        <span>API Gateway</span><i>→</i>
+        <span>Lambda</span><i>→</i>
+        <span>SageMaker</span><i>→</i>
+        <span>ONNX Runtime</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="panel">
+      <h2 class="panel__title">1 · Input</h2>
+
+      <label id="dropzone" class="dropzone" for="file">
+        <input id="file" type="file" accept="image/*" hidden />
+        <span class="dropzone__icon">📷</span>
+        <span class="dropzone__text"><strong>Drop a photo</strong> or click to browse</span>
+        <span class="dropzone__hint">JPG / PNG — resized in your browser before upload</span>
+      </label>
+
+      <div class="controls">
+        <button id="detect" class="btn" disabled>Detect waste</button>
+        <button id="clear" class="btn btn--ghost" disabled>Clear</button>
+      </div>
+
+      <div id="status" class="status status--idle">
+        <span class="status__dot"></span>
+        <span id="status-text">Checking service status…</span>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Classes</dt><dd>paper · plastic · glass · metal</dd></div>
+        <div><dt>Input</dt><dd>640 × 640 (letterbox)</dd></div>
+        <div><dt>Post-processing</dt><dd>conf ≥ 0.25 + NMS 0.45</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__title">2 · Detection</h2>
+
+      <div class="stage">
+        <canvas id="canvas" width="640" height="420"></canvas>
+        <p id="placeholder" class="stage__placeholder">
+          Your annotated image will appear here.
+        </p>
+      </div>
+
+      <div id="metrics" class="metrics" hidden>
+        <div><span id="m-total">–</span><small>total ms</small></div>
+        <div><span id="m-endpoint">–</span><small>model ms</small></div>
+        <div><span id="m-count">–</span><small>objects</small></div>
+      </div>
+
+      <table id="table" class="results" hidden>
+        <thead>
+          <tr><th>#</th><th>Class</th><th>Score</th><th>Box (x1, y1, x2, y2)</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No waste detected in this image.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        Inference runs on a <strong>SageMaker Serverless</strong> endpoint (ONNX Runtime, CPU).
+        The front-end holds <strong>zero AWS credentials</strong> — Lambda assumes a scoped IAM role.
+      </p>
+      <p id="backend-info" class="mono"></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
