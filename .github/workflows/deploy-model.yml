@@ -1,0 +1,58 @@
+name: Deploy Model to SageMaker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "models/most_recent.onnx"
+  workflow_dispatch: # allow manual deployment from the Actions tab
+
+permissions:
+  id-token: write # required for OIDC federation with AWS
+  contents: read
+
+jobs:
+  validate:
+    name: Validate ONNX model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: pip install onnxruntime numpy opencv-python-headless
+
+      - name: Validate model shapes and run smoke inference
+        run: python scripts/validate_model.py models/most_recent.onnx
+
+  deploy:
+    name: Deploy to SageMaker Serverless
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # OIDC: no long-lived AWS keys stored in secrets. GitHub exchanges a
+      # short-lived OIDC token for AWS credentials via sts:AssumeRoleWithWebIdentity.
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.SAGEMAKER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Install deployment dependencies
+        run: pip install boto3
+
+      - name: Deploy model to SageMaker
+        run: |
+          python deploy/sagemaker/deploy.py \
+            --s3-bucket "${{ vars.AWS_S3_BUCKET }}" \
+            --role-arn "${{ secrets.SAGEMAKER_ROLE_ARN }}" \
+            --region "${{ vars.AWS_REGION }}"
