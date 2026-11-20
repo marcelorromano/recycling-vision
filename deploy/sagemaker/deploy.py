@@ -210,7 +210,7 @@ def main() -> None:
     print("4/4 Deployment complete!")
     print(
         "Invoke with: aws sagemaker-runtime invoke-endpoint "
-        f"--endpoint-name {args.endpoint_name} --body fileb://teste.jpg "
+        f"--endpoint-name {args.endpoint_name} --body fileb://test.jpg "
         "--content-type image/jpeg out.json"
     )
 
