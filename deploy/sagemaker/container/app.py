@@ -28,7 +28,7 @@ for _candidate in (_here / "serve", _here.parent.parent.parent / "serve"):
 else:
     raise ImportError("Could not locate serve/inference.py for import")
 
-from inference import load_session, predict  # noqa: E402
+from inference import get_model_version, load_session, predict  # noqa: E402
 
 MODEL_DIR_ENV = "SAGEMAKER_MODEL_DIR"
 DEFAULT_MODEL_DIR = "/opt/ml/model"
@@ -108,8 +108,9 @@ async def invocations(request: Request):
             media_type="application/json",
         )
 
-    detections = predict(get_session(), img)
+    session = get_session()
+    detections = predict(session, img)
     return Response(
-        content=json.dumps({"detections": detections}),
+        content=json.dumps({"detections": detections, "model_version": get_model_version(session)}),
         media_type="application/json",
     )

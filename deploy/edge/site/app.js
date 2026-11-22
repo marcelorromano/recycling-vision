@@ -32,6 +32,7 @@ const ctx = canvas.getContext("2d");
 const stage = document.querySelector(".stage");
 const statusBox = el("status");
 const statusText = el("status-text");
+const modelVersion = el("model-version");
 const metrics = el("metrics");
 const table = el("table");
 const tbody = el("tbody");
@@ -169,6 +170,7 @@ async function detect() {
     el("m-total").textContent = Math.round(data.total_ms || 0);
     el("m-endpoint").textContent = Math.round(data.endpoint_ms || 0);
     el("m-count").textContent = detections.length;
+    el("model-version").textContent = "model: " + (data.model_version || "unknown");
     metrics.hidden = false;
 
     if (detections.length) {

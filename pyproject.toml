@@ -16,6 +16,7 @@ dependencies = [
     "notebook>=7.5.6",
     "omegaconf>=2.3.0",
     "tensorboard>=2.18.0",
+    "onnx>=1.16.0",
     "onnxruntime>=1.26.0",
     "opencv-python>=4.13.0.92",
     "pydantic>=2.13.4",

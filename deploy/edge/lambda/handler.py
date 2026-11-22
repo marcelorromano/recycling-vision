@@ -88,6 +88,7 @@ def _detect(image: bytes) -> Dict[str, Any]:
     return {
         "detections": payload.get("detections", []),
         "model": ENDPOINT_NAME,
+        "model_version": payload.get("model_version", "unknown"),
         "endpoint_ms": round(endpoint_ms, 1),
         "endpoint_request_id": result["ResponseMetadata"].get("RequestId"),
     }

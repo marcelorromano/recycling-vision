@@ -14,7 +14,7 @@ import numpy as np
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
 
-from inference import load_session, predict
+from inference import get_model_version, load_session, predict
 
 app = FastAPI(title="Waste Detection API", version="1.0.0")
 
@@ -31,7 +31,7 @@ def get_session():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": "most_recent.onnx"}
+    return {"status": "ok", "model": "most_recent.onnx", "model_version": get_model_version(get_session())}
 
 
 @app.post("/predict")
@@ -44,5 +44,6 @@ async def predict_image(file: UploadFile = File(...)):
             {"error": "Invalid image or unsupported format"}, status_code=400
         )
 
-    detections = predict(get_session(), img)
-    return {"detections": detections}
+    session = get_session()
+    detections = predict(session, img)
+    return {"detections": detections, "model_version": get_model_version(session)}

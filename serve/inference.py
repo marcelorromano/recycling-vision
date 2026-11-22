@@ -29,6 +29,11 @@ def load_session(model_path: Path = MODEL_PATH) -> ort.InferenceSession:
     return ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
 
 
+def get_model_version(session: ort.InferenceSession) -> str:
+    """Return the model_version embedded in the ONNX metadata, if present."""
+    return session.get_modelmeta().custom_metadata_map.get("model_version", "unknown")
+
+
 def letterbox(
     img: np.ndarray, new_shape: int = IMG_SIZE, color: int = 114
 ) -> tuple:
