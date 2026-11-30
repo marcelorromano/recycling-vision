@@ -6,7 +6,7 @@ Endpoints:
 
 Run locally:
     cd serve
-    uvicorn app:app --reload --port 8000
+    uvicorn app_local:app --reload --port 8000
 """
 
 import cv2

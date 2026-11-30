@@ -1,7 +1,7 @@
 [project]
 name = "recycling-vision"
 version = "0.1.0"
-description = "Add your description here"
+description = "End-to-end computer-vision pipeline for real-time waste detection and classification, served serverlessly on AWS."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
