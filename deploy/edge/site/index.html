@@ -11,17 +11,6 @@
   <header class="site-header">
     <div class="wrap">
       <h1><span class="logo">♻️</span> Recycling Vision</h1>
-      <p class="tagline">
-        YOLOv8n trained on 12.9k waste annotations — mAP50-95 <strong>0.722</strong> —
-        served serverless from AWS
-      </p>
-      <p class="pipeline">
-        <span>Browser</span><i>→</i>
-        <span>API Gateway</span><i>→</i>
-        <span>Lambda</span><i>→</i>
-        <span>SageMaker</span><i>→</i>
-        <span>ONNX Runtime</span>
-      </p>
     </div>
   </header>
 
@@ -81,11 +70,6 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>
-        Inference runs on a <strong>SageMaker Serverless</strong> endpoint (ONNX Runtime, CPU).
-        The front-end holds <strong>zero AWS credentials</strong> — Lambda assumes a scoped IAM role.
-      </p>
-      <p id="backend-info" class="mono"></p>
       <p id="model-version" class="mono"></p>
     </div>
   </footer>

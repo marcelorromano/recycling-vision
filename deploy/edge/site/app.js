@@ -12,6 +12,7 @@
 const cfg = window.APP_CONFIG || {};
 const DETECT_URL = cfg.detectUrl || "";
 const HEALTH_URL = cfg.healthUrl || "";
+const MODEL_VERSION = cfg.modelVersion || "";
 const MAX_SIDE = 1280;
 const JPEG_QUALITY = 0.85;
 
@@ -56,11 +57,9 @@ async function checkHealth() {
     const res = await fetch(HEALTH_URL, { cache: "no-store" });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-    setStatus("ok", `Service online — endpoint ${data.endpoint} (${data.region})`);
-    el("backend-info").textContent =
-      `endpoint: ${data.endpoint} · region: ${data.region} · api: ${new URL(DETECT_URL).host}`;
+    setStatus("ok", "Service online");
   } catch (err) {
-    setStatus("error", `Service unavailable: ${err.message}`);
+    setStatus("error", "Service unavailable");
   }
 }
 
@@ -170,7 +169,7 @@ async function detect() {
     el("m-total").textContent = Math.round(data.total_ms || 0);
     el("m-endpoint").textContent = Math.round(data.endpoint_ms || 0);
     el("m-count").textContent = detections.length;
-    el("model-version").textContent = "model: " + (data.model_version || "unknown");
+    el("model-version").textContent = "model " + (data.model_version || MODEL_VERSION);
     metrics.hidden = false;
 
     if (detections.length) {
@@ -221,5 +220,9 @@ dropzone.addEventListener("drop", (event) => {
 fileInput.addEventListener("change", (event) => handleFile(event.target.files[0]));
 detectBtn.addEventListener("click", detect);
 clearBtn.addEventListener("click", clearAll);
+
+if (MODEL_VERSION) {
+  el("model-version").textContent = "model " + MODEL_VERSION;
+}
 
 checkHealth();

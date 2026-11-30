@@ -8,4 +8,5 @@
 window.APP_CONFIG = {
   detectUrl: "",
   healthUrl: "",
+  modelVersion: "",
 };
